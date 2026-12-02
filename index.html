@@ -124,7 +124,7 @@ nav.tabs::-webkit-scrollbar{display:none}
 .dish:last-child{border-bottom:0}
 .dish .t{cursor:pointer}
 .dish h4{font:500 22px/1.15 var(--f-display);margin:0}
-.dish .new{display:block;font-size:12px;font-weight:600;color:var(--basil);margin-bottom:5px}
+.dish .new,.newtag{display:inline-block;font-size:12px;font-weight:700;line-height:1;color:#fff;background:var(--basil);padding:5px 9px;border-radius:99px;margin-bottom:8px}
 .dish p{margin:5px 0 0;font-size:14.5px;line-height:1.45;color:var(--mute)}
 .dish .r{display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding-top:2px}
 .dish .r b{font:500 21px/1 var(--f-display)}
@@ -472,7 +472,7 @@ scrim.onclick=closeAll;document.querySelectorAll('[data-close]').forEach(b=>b.on
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 function openDetail(id){
  const o=byId[id];
- document.getElementById('dbody').innerHTML=`${o.isNew?'<span class="lbl" style="color:var(--basil);font-weight:600">Novinka</span>':''}<h2>${esc(o.name)}</h2><div class="dline"><b class="num">${eur(o.price)}</b><span class="num">${kg(o.g)}</span>${o.kind===P?'<span>Ø 33 cm</span>':''}</div><p class="d">${esc(o.desc)}</p>${o.phone?`<p class="note">Korýtka objednáš len telefonicky na <a class="num" href="tel:${C.tel}" style="text-decoration:underline">${TEL}</a>.</p>`:''}${o.alg.length?`<div class="lbl">Alergény</div><div class="chips">${o.alg.map(a=>`<span>${a} ${ALG[a]}</span>`).join('')}</div>`:''}`;
+ document.getElementById('dbody').innerHTML=`${o.isNew?'<span class="newtag">Novinka</span>':''}<h2>${esc(o.name)}</h2><div class="dline"><b class="num">${eur(o.price)}</b><span class="num">${kg(o.g)}</span>${o.kind===P?'<span>Ø 33 cm</span>':''}</div><p class="d">${esc(o.desc)}</p>${o.phone?`<p class="note">Korýtka objednáš len telefonicky na <a class="num" href="tel:${C.tel}" style="text-decoration:underline">${TEL}</a>.</p>`:''}${o.alg.length?`<div class="lbl">Alergény</div><div class="chips">${o.alg.map(a=>`<span>${a} ${ALG[a]}</span>`).join('')}</div>`:''}`;
  const b=document.getElementById('dadd');b.innerHTML=`<span>Pridať do výberu</span><span class="num">${eur(o.price)}</span>`;b.onclick=()=>{add(id);closeAll()};
  open('detail');
 }
