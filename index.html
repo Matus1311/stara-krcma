@@ -112,14 +112,13 @@ nav.tabs::-webkit-scrollbar{display:none}
 .tab.on{color:var(--ink);border-color:var(--ink)}
 
 /* ---------- lístok ---------- */
-.cathead{position:relative;overflow:hidden;background:var(--stage);color:var(--chalk);min-height:190px;display:flex;align-items:flex-end}
-.cathead .art{position:absolute;width:300px;height:300px;right:-80px;top:50%;margin-top:-150px;opacity:.95}
-.cathead .art svg{width:100%;height:100%}
-.cathead::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--stage) 38%,transparent 85%)}
+.cathead{position:relative;overflow:hidden;background:#000;color:var(--chalk);min-height:190px;display:flex;align-items:flex-end}
+.cathead .art{position:absolute;width:250px;height:250px;right:-56px;top:50%;margin-top:-125px;object-fit:cover;display:block}
+.cathead::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 34%,rgba(0,0,0,.55) 58%,transparent 80%)}
 .cathead .wrap{position:relative;z-index:1;width:100%;padding:26px 20px 22px}
 .cathead h3{font:500 44px/1 var(--f-display);margin:0 0 8px}
 .cathead .cnt{font-size:14px;color:var(--chalk2)}
-.cathead p{margin:6px 0 0;font-size:14px;color:var(--chalk2);max-width:30ch}
+.cathead p{margin:6px 0 0;font-size:14px;color:var(--chalk2);max-width:22ch;text-wrap:pretty}
 .list{padding:4px 20px 18px}
 .dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;padding:18px 0;border-bottom:1px solid var(--hair);align-items:start}
 .dish:last-child{border-bottom:0}
@@ -418,7 +417,7 @@ const tabs=document.getElementById('tabs'),menu=document.getElementById('menu');
 tabs.innerHTML=M.map((c,i)=>`<button class="tab${i?'':' on'}" data-c="${c.id}">${esc(c.name)}</button>`).join('');
 const heroOf={pizza:'capri',cestoviny:'bolognese',burgre:'tulchick',korytka:'koleno',dalsie:'caesar'};
 const dish=o=>`<div class="dish"><div class="t" data-id="${o.id}" role="button" tabindex="0">${o.isNew?'<span class="new">Novinka</span>':''}<h4>${esc(o.name)}</h4><p>${esc(o.desc)}</p></div><div class="r"><b class="num">${eur(o.price)}</b><button class="add" data-add="${o.id}" aria-label="Pridať ${esc(o.name)} do výberu"></button></div></div>`;
-menu.innerHTML=M.map(c=>`<section id="${c.id}"><div class="cathead"><div class="art">${art(byId[heroOf[c.id]])}</div><div class="wrap"><h3>${esc(c.name)}</h3><div class="cnt">${esc(c.count)}</div>${c.intro?`<p>${esc(c.intro)}</p>`:''}</div></div><div class="list wrap">${c.dark?`<a class="callrow" href="tel:${C.tel}"><span><b class="num">${TEL}</b><small>Zavolaj a dohodni čas vyzdvihnutia alebo donášky</small></span><span class="pill">Zavolať</span></a>`:''}${c.list.map(dish).join('')}</div></section>`).join('');
+menu.innerHTML=M.map(c=>`<section id="${c.id}"><div class="cathead"><img class="art" src="img/${c.id}.jpg" alt="" width="250" height="250" loading="lazy" decoding="async"><div class="wrap"><h3>${esc(c.name)}</h3><div class="cnt">${esc(c.count)}</div>${c.intro?`<p>${esc(c.intro)}</p>`:''}</div></div><div class="list wrap">${c.dark?`<a class="callrow" href="tel:${C.tel}"><span><b class="num">${TEL}</b><small>Zavolaj a dohodni čas vyzdvihnutia alebo donášky</small></span><span class="pill">Zavolať</span></a>`:''}${c.list.map(dish).join('')}</div></section>`).join('');
 document.getElementById('legend').textContent='Alergény: '+Object.entries(ALG).map(([k,v])=>k+' '+v).join(', ')+'.';
 const secs=M.map(c=>document.getElementById(c.id));let lock=0;
 function setTab(id){[...tabs.children].forEach(t=>{const on=t.dataset.c===id;t.classList.toggle('on',on);if(on)tabs.scrollTo({left:t.offsetLeft-tabs.clientWidth/2+t.clientWidth/2,behavior:RM?'auto':'smooth'})})}
