@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stará krčma Tulčík</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Krčma">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link id="fontcss" rel="stylesheet" href="">
+<script>
+/* =========================================================
+   NASTAVENIA PODNIKU – meň len tu
+   Písma: akýkoľvek názov z fonts.google.com, presne ako je tam napísaný.
+   ========================================================= */
+window.KRCMA={
+ fonts:{
+  logo:   {family:'Josefin Sans', weights:'300'},          // logo / wordmark
+  display:{family:'Bodoni Moda',  weights:'400;500;600', italic:true}, // názvy jedál, nadpisy, ceny
+  text:   {family:'Hanken Grotesk',weights:'400;500;600;700'}           // bežný text, tlačidlá
+ },
+ // na vyskúšanie v prototype (prepínač dole na stránke); v ostrej verzii sa dá vypnúť
+ tryDisplay:['Bodoni Moda','Cormorant Garamond','DM Serif Display','Libre Caslon Text','Fraunces','Archivo Narrow'],
+ phone:'0911 789 456', tel:'+421911789456',
+ // akcie: ak je zoznam prázdny, striedajú sa novinky z menu
+ akcie:[
+  {nadpis:'Vulcano',text:'Pikantná saláma, karamelizovaná cibuľa, sriracha a cesnak.',jedlo:'vulcano',stitok:'Nové v menu'},
+  {nadpis:'Hubové tofe s panenkou',text:'Mušličky v krémovej hubovej omáčke, bravčová panenka a parmezán.',jedlo:'tofe',stitok:'Poctivé cestoviny'},
+  {nadpis:'Mega Denko',text:'Jedenásť kíl mäsa a príloh pre 13 až 15 ľudí. Objednávka telefonicky.',jedlo:'denko',stitok:'Na oslavu'}
+ ],
+ striedanie:5000
+};
+(function(){
+ let d=KRCMA.fonts.display.family;try{const s=localStorage.getItem('krcma-font');if(s)d=s}catch(e){}
+ KRCMA.fonts.display.family=d;
+ const f=KRCMA.fonts,q=(o,it)=>'family='+encodeURIComponent(o.family).replace(/%20/g,'+')+(it?':ital,wght@'+o.weights.split(';').map(w=>'0,'+w).concat(o.weights.split(';').map(w=>'1,'+w)).join(';'):':wght@'+o.weights);
+ document.getElementById('fontcss').href='https://fonts.googleapis.com/css2?'+[q(f.logo),q(f.display,f.display.italic),q(f.text)].join('&')+'&display=swap';
+ const r=document.documentElement.style;
+ r.setProperty('--f-logo',`"${f.logo.family}",sans-serif`);r.setProperty('--f-display',`"${f.display.family}",Georgia,serif`);r.setProperty('--f-text',`"${f.text.family}",system-ui,sans-serif`);
+})();
+</script>
+<style>
+/* VOICE: poctivá talianska kuchyňa na dedine; pokojné, sebavedomé
+   IDEA: tlačený jedálny lístok trattorie + tmavá scéna ich webu
+   PICTURE: úvod na celú obrazovku: hore krčma a telefón, dole akcia na tmavej scéne
+   COLOUR: biela, čierna ich loga, bazalková zelená len pre nové/otvorené
+   TYPE: tri písma z KRCMA.fonts (logo, nadpisy, text) cez CSS premenné */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#121010);--stone:light-dark(#f3f0eb,#1c1918);--ink:light-dark(#171413,#f4f0ea);
+ --mute:light-dark(#77706a,#a59d95);--hair:light-dark(#e7e2db,#2c2826);
+ --stage:#151211;--basil:light-dark(#2e6b3c,#6fbf7f);--chalk:#f4f0ea;--chalk2:#b4aba2;
+ --safeb:env(safe-area-inset-bottom,0px);--safet:env(safe-area-inset-top,0px);
+ --barh:76px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:120px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-text);overflow-x:clip;padding-bottom:calc(var(--barh) + var(--safeb))}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--basil);outline-offset:3px}
+.num{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.wrap{max-width:620px;margin:0 auto}
+.mark{font-family:var(--f-logo);font-weight:300;letter-spacing:.34em;text-transform:uppercase;margin-right:-.34em;line-height:1}
+.open{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--mute)}
+.open i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.open.on{color:var(--basil)}.open.on i{box-shadow:0 0 0 4px color-mix(in srgb,var(--basil) 22%,transparent)}
+
+/* ---------- úvod: polovica + polovica ---------- */
+.landing{height:calc(100svh - var(--barh) - var(--safeb));min-height:560px;display:grid;grid-template-rows:1fr 1fr}
+.intro{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(20px + var(--safet)) 24px 20px;gap:0}
+.seal{width:78px;height:78px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;margin-bottom:18px}
+.seal span{font-family:var(--f-logo);font-weight:300;font-size:20px;letter-spacing:.3em;margin-right:-.3em}
+.intro .mark{font-size:clamp(22px,7vw,30px)}
+.intro .place{font-size:14px;color:var(--mute);margin:12px 0 18px}
+.intro .open{font-size:15px}
+.phone{margin-top:14px;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid var(--hair);border-radius:99px;font:500 22px/1 var(--f-display)}
+.akcia{background:var(--stage);color:var(--chalk);position:relative;overflow:hidden}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;overflow:hidden;text-align:left;display:block}
+.slide .art{position:absolute;height:115%;aspect-ratio:1;right:-48%;top:-8%;will-change:transform}
+.slide .art svg{width:100%;height:100%;display:block}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--stage) 40%,transparent 82%);pointer-events:none}
+.slide .txt{position:absolute;left:24px;right:24px;bottom:42px;z-index:1;max-width:320px}
+.kicker{font-size:14px;font-weight:600;color:#8fd19c;margin:0 0 8px}
+.slide h2{font:italic 500 clamp(34px,10vw,48px)/1 var(--f-display);margin:0 0 10px;text-wrap:balance}
+.slide p{margin:0 0 14px;font-size:14.5px;color:var(--chalk2);max-width:30ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.slide .pr{font:500 24px/1 var(--f-display)}
+.dots{position:absolute;left:24px;bottom:22px;display:flex;gap:6px;z-index:2}
+.dots i{width:18px;height:2px;background:rgba(244,240,234,.28);overflow:hidden;position:relative}
+.dots i.on::after{content:"";position:absolute;inset:0;background:var(--chalk);transform-origin:left;animation:fill var(--dur,5s) linear forwards}
+.dots.paused i.on::after{animation:none}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ---------- lepiaca lišta: mini logo + kategórie ---------- */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--hair)}
+.mini{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.top.on .mini{grid-template-rows:1fr}
+.mini>div{overflow:hidden}
+.mini .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + var(--safet)) 18px 2px}
+.mini .mark{font-size:13px}
+.mini .open{font-size:12.5px}
+.mini a{width:40px;height:40px;border-radius:50%;border:1px solid var(--hair);display:grid;place-items:center;flex:none}
+.mini .l{display:flex;flex-direction:column;gap:6px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 12px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:14px 10px 12px;font-weight:600;font-size:15px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--ink);border-color:var(--ink)}
+
+/* ---------- lístok ---------- */
+.cathead{position:relative;overflow:hidden;background:var(--stage);color:var(--chalk);min-height:190px;display:flex;align-items:flex-end}
+.cathead .art{position:absolute;width:300px;height:300px;right:-80px;top:50%;margin-top:-150px;opacity:.95}
+.cathead .art svg{width:100%;height:100%}
+.cathead::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--stage) 38%,transparent 85%)}
+.cathead .wrap{position:relative;z-index:1;width:100%;padding:26px 20px 22px}
+.cathead h3{font:500 44px/1 var(--f-display);margin:0 0 8px}
+.cathead .cnt{font-size:14px;color:var(--chalk2)}
+.cathead p{margin:6px 0 0;font-size:14px;color:var(--chalk2);max-width:30ch}
+.list{padding:4px 20px 18px}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;padding:18px 0;border-bottom:1px solid var(--hair);align-items:start}
+.dish:last-child{border-bottom:0}
+.dish .t{cursor:pointer}
+.dish h4{font:500 22px/1.15 var(--f-display);margin:0}
+.dish .new{display:block;font-size:12px;font-weight:600;color:var(--basil);margin-bottom:5px}
+.dish p{margin:5px 0 0;font-size:14.5px;line-height:1.45;color:var(--mute)}
+.dish .r{display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding-top:2px}
+.dish .r b{font:500 21px/1 var(--f-display)}
+.add{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.add.in{background:var(--basil);color:#fff}
+.add b{font:700 14px/1 var(--f-text)}
+.callrow{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--hair);border-radius:16px;padding:14px 16px;margin:14px 0 4px}
+.callrow b{font:500 22px/1 var(--f-display)}
+.callrow small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;white-space:nowrap}
+
+.info{background:var(--stone);padding:30px 20px 24px;margin-top:10px}
+.info h3{font:500 32px/1 var(--f-display);margin:0 0 16px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:7px 20px;margin:0 0 18px;font-size:15px}
+.hours dt{color:var(--mute)}.hours dd{margin:0}.hours .today{font-weight:700;color:var(--ink)}
+.alg{font-size:12.5px;color:var(--mute);line-height:1.7;margin:16px 0 0}
+.lab{padding:22px 20px 10px}
+.lab .lbl{margin-bottom:10px}
+.fonts{display:flex;flex-wrap:wrap;gap:8px}
+.fonts button{min-height:44px;padding:0 14px;border:1px solid var(--hair);border-radius:12px;font-size:19px}
+.fonts button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.lbl{font-size:13px;color:var(--mute)}
+
+/* ---------- spodná lišta ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + var(--safeb));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--hair)}
+.btn{min-height:54px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;padding:0 20px;white-space:nowrap;width:100%}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.out{border:1px solid var(--hair)}
+#pickBtn{justify-content:space-between}
+#pickBtn .c{display:flex;align-items:center;gap:10px}
+#pickBtn .n{min-width:26px;height:26px;border-radius:99px;background:var(--bg);color:var(--ink);display:grid;place-items:center;font-size:13px;padding:0 7px}
+.bump{animation:bump .35s}@keyframes bump{40%{transform:scale(1.03)}}
+
+/* ---------- panely ---------- */
+.scrim{position:fixed;inset:0;background:rgba(10,8,7,.5);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bg);border-radius:24px 24px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .34s cubic-bezier(.2,.8,.2,1);padding:26px 20px calc(20px + var(--safeb));max-width:620px;margin:0 auto}
+.sheet.on{transform:none}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:var(--stone);font-size:22px;display:grid;place-items:center}
+.sheet h2{font:500 36px/1.05 var(--f-display);margin:0 56px 10px 0;text-wrap:balance}
+.dline{display:flex;gap:14px;align-items:baseline;margin-bottom:14px;color:var(--mute);font-size:14px}
+.dline b{font:500 26px/1 var(--f-display);color:var(--ink)}
+.sheet p.d{margin:0 0 18px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 22px}
+.chips span{border:1px solid var(--hair);border-radius:99px;padding:4px 11px;font-size:13px}
+.note{border-left:2px solid var(--basil);padding:2px 0 2px 12px;font-size:14px;margin:0 0 18px}
+.li{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.li .nm{flex:1;font:500 19px/1.2 var(--f-display)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--hair);font-size:18px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0}
+.sum b{font:500 28px/1 var(--f-display)}
+.readout{background:var(--stage);color:var(--chalk);border-radius:20px;padding:18px;margin-bottom:12px;display:none}
+.readout.on{display:block}
+.readout big{font:500 30px/1 var(--f-display);display:block;margin:6px 0 10px}
+.stackb{display:grid;gap:10px}
+.empty{padding:10px 0 4px;color:var(--mute)}
+.deck{position:relative;height:330px;margin:18px 0}
+.card{position:absolute;inset:0;background:var(--stage);color:var(--chalk);border-radius:24px;overflow:hidden;touch-action:none;transition:transform .3s;box-shadow:0 18px 40px rgba(20,14,10,.18);display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.card h4{font:italic 500 36px/1.05 var(--f-display);margin:0 0 8px}
+.card .lbl{color:var(--chalk2)}
+.card .dline b{color:var(--chalk)}
+.stamp{position:absolute;top:20px;padding:5px 12px;border:2px solid;border-radius:8px;font-weight:700;font-size:18px;opacity:0}
+.stamp.y{left:20px;color:#8fd19c;transform:rotate(-10deg)}.stamp.n{right:20px;color:var(--chalk2);transform:rotate(10deg)}
+.pair{display:flex;gap:10px}
+.inst{position:fixed;left:12px;right:12px;bottom:calc(var(--barh) + 10px + var(--safeb));z-index:45;max-width:596px;margin:0 auto;background:var(--stage);color:var(--chalk);border-radius:20px;padding:16px 52px 16px 16px;display:none;font-size:14px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.inst.on{display:block}
+.inst b{display:block;font:500 20px/1.1 var(--f-display);margin-bottom:4px}
+.inst .xx{position:absolute;top:8px;right:8px;width:40px;height:40px;color:var(--chalk);font-size:20px}
+.inst .pill{margin-top:12px;background:var(--chalk);color:var(--stage)}
+.toast{position:fixed;left:50%;top:calc(14px + var(--safet));transform:translate(-50%,-180%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;z-index:80;transition:transform .3s;font-size:14px;white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.art{transform:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .32 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter>
+ <radialGradient id="crust" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#e2a25a"/><stop offset=".92" stop-color="#c9843c"/><stop offset="1" stop-color="#8f5524"/></radialGradient>
+ <radialGradient id="sauce" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#d4442a"/><stop offset="1" stop-color="#a5281a"/></radialGradient>
+ <radialGradient id="melt" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff1c4"/><stop offset="1" stop-color="#efc56a"/></radialGradient>
+</defs></svg>
+
+<div class="landing" id="landing">
+ <div class="intro">
+  <div class="seal"><span>SK</span></div>
+  <div class="mark">Stará krčma</div>
+  <div class="place">Tulčík 190 · pizza, cestoviny, burgre</div>
+  <div class="open" id="open1"><i></i><span></span></div>
+  <a class="phone num" id="phone1" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span></span></a>
+ </div>
+ <div class="akcia">
+  <div class="slides" id="slides"></div>
+  <div class="dots" id="dots"></div>
+ </div>
+</div>
+
+<div class="top" id="top">
+ <div class="mini"><div><div class="in">
+  <div class="l"><div class="mark">Stará krčma</div><div class="open" id="open2"><i></i><span></span></div></div>
+  <a id="phone2" href="#" aria-label="Zavolať"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+ </div></div></div>
+ <nav class="tabs wrap" id="tabs"></nav>
+</div>
+
+<div id="menu"></div>
+
+<div class="info"><div class="wrap">
+ <h3>Kedy a kde</h3>
+ <dl class="hours" id="hours"></dl>
+ <div style="font-size:15px;line-height:1.7">Tulčík 190, 082 13<br><a class="num" id="phone3" href="#" style="text-decoration:underline"></a> · pubtulcik@gmail.com<br>Platba v hotovosti alebo kartou pri prevzatí</div>
+ <p class="alg" id="legend"></p>
+</div></div>
+<div class="lab wrap">
+ <div class="lbl">Prototyp: vyskúšaj písmo nadpisov (zapamätá sa v tomto mobile)</div>
+ <div class="fonts" id="fonts"></div>
+ <p class="lbl" style="margin-top:14px">Menu a ceny sú z webu podniku. Ilustrácie nahradia skutočné fotky.</p>
+</div>
+
+<div class="bar"><div class="wrap">
+ <button class="btn solid" id="pickBtn"><span>Môj výber</span><span class="c"><span class="num" id="sum"></span><span class="n" id="cnt">0</span></span></button>
+</div></div>
+
+<div class="inst" id="inst"><button class="xx" id="instX" aria-label="Zavrieť">×</button><b id="instT"></b><span id="instD"></span><div id="instB"></div></div>
+<div class="toast" id="toast"></div>
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="detail"><button class="x" data-close aria-label="Zavrieť">×</button><div id="dbody"></div><button class="btn solid" id="dadd" style="justify-content:space-between"></button></div>
+
+<div class="sheet" id="cart"><button class="x" data-close aria-label="Zavrieť">×</button>
+ <h2>Môj výber</h2><p class="lbl" style="margin:0">Keď voláš, zoznam máš pred sebou.</p>
+ <div id="clist"></div>
+ <div class="sum" id="ctotal"></div>
+ <div class="readout" id="readout"><span class="lbl" style="color:var(--chalk2)">Volaj a prečítaj</span><big class="num" id="rnum"></big><div id="readlist" style="font-size:15px;line-height:1.7"></div></div>
+ <div class="stackb" id="cbtns">
+  <a class="btn solid" id="cCall" href="#">Zavolať a objednať</a>
+  <a class="btn out" href="https://starakrcmatulcik.sk" target="_blank" rel="noopener">Objednať online</a>
+  <a class="btn out" id="cWa" target="_blank" rel="noopener">Poslať cez WhatsApp</a>
+  <button class="btn out" id="cShare">Poslať výber partii</button>
+ </div>
+</div>
+
+
+<script>
+{
+const ALG={1:'lepok',2:'kôrovce',3:'vajcia',4:'ryby',5:'arašidy',6:'sója',7:'mlieko',8:'orechy',9:'zeler',10:'horčica',11:'sezam',12:'siričitany',13:'vlčí bôb',14:'mäkkýše'};
+const P='pizza';
+const M=[
+ {id:'pizza',name:'Pizza',count:'15 druhov · Ø 33 cm',intro:'Paradajkový základ, oregano, bazalka a cesnakový okraj.',items:[
+  ['margherita','Margherita',510,7.00,'syr',[1,3,7]],
+  ['sunkova','Šunková',580,7.70,'šunka, syr',[1,3,7]],
+  ['salamova','Salámová',500,7.70,'saláma, syr',[1,3,7]],
+  ['capri','Capri',660,8.40,'šunka, šampiňóny, kukurica, syr',[1,3,7]],
+  ['hawai','Hawai',660,8.40,'šunka, ananás, kukurica, syr',[1,3,7],1],
+  ['certovska','Čertovská',590,8.40,'marinované kura, paprika, chilli, syr',[1,3,7]],
+  ['sedliacka','Sedliacka',680,8.80,'klobása, slanina, paprika, vajce, cibuľa, syr',[1,3,7]],
+  ['helena','Helena',670,8.80,'marinované kura, brokolica, paradajka, chilli, syr',[1,3,7]],
+  ['provenciale','Provenciale',750,8.90,'šunka, slanina, kukurica, baranie rohy, vajce, syr',[1,3,7],1],
+  ['quattro','Quattro Formaggi',570,9.20,'eidam, hermelín, mozzarella, niva',[1,3,7]],
+  ['delikatesa','Delikatesa',710,9.40,'marinované kura, kukurica, čierne olivy, niva, syr',[1,3,7]],
+  ['calzone','Calzone – Pirôh',600,9.40,'šunka, saláma, klobása, slanina, mozzarella, parmezán, niva, cesnak',[1,3,7],1],
+  ['vulcano','Vulcano',620,9.60,'mozzarella, pikantná saláma, karamelizovaná cibuľa, sriracha, cesnak',[1,3,7],1],
+  ['bbq','BBQ',700,9.60,'BBQ omáčka, trhané bravčové, karamelizovaná cibuľa, syr, niva',[1,3,7],1],
+  ['quasimodo','Quasimodo',700,9.70,'saláma, klobása, paprika, šampiňóny, paradajka, niva, syr',[1,3,7]]]},
+ {id:'cestoviny',name:'Cestoviny',count:'3 druhy',intro:'Semolinové cestoviny z Talianska, omáčky bez polotovarov.',items:[
+  ['qfpasta','Quattro Formaggi',560,8.90,'penne, krémová omáčka zo štyroch syrov, vegetariánske',[1,3,7],0,'pasta'],
+  ['tofe','Hubové tofe',540,11.90,'mušličky, krémová hubová omáčka, bravčová panenka, parmezán',[1,3,7,12],0,'pasta'],
+  ['bolognese','Bolognese',580,12.90,'bucatini, hovädzie mleté, bolonská omáčka, parmezán, čerstvá bazalka',[1,7],0,'pasta']]},
+ {id:'burgre',name:'Burgre',count:'od 9,90 €',intro:'Aj ako menu s hranolkami, cibuľovými krúžkami a dresingom.',items:[
+  ['tulchick','Tulchick Burger',490,11.90,'hovädzie 150 g, 2× cheddar, karamelizovaná cibuľa, slanina, volské oko, šalát, French a BBQ dresing',[1,3,7,10,11],0,'burger'],
+  ['klassic','Klassic Burger',400,10.90,'hovädzie 150 g, cheddar, uhorka, paradajka, šalát, French a BBQ dresing',[1,3,7,10,11],0,'burger'],
+  ['cheese','Cheese Burger',330,9.90,'cheddar, grilovaný hermelín, šalát, brusnicová omáčka',[1,3,7,10,11],0,'burger'],
+  ['panvicka','Bacon Jam Panvička',500,10.90,'hranolky, trhané bravčové, bacon jam, BBQ, tekutý cheddar, jalapeño, cibuľa',[1,3,6,10],0,'pan']]},
+ {id:'korytka',name:'Korýtka',count:'na partiu',intro:'Pripravujeme na objednávku. Objednáš len telefonicky.',dark:1,items:[
+  ['koleno','Pečené koleno sous-vide',1470,29.90,'koleno 750 g, hranolky, cibuľové krúžky, krutóny, baranie rohy, paprika, uhorky, cibuľa, horčica, chren, BBQ',[1,3,10],0,'tray'],
+  ['kura','Pomaly pečené kura',2500,24.90,'kura 1500 g, pizza chlieb, baby zemiaky, coleslaw',[1,3,7,10],0,'tray'],
+  ['rebra','Confit rebrá',1450,24.90,'rebrá 1000 g, pizza posúch, baranie rohy, BBQ, cibuľa',[1,3,10],0,'tray'],
+  ['kridla','Jemne pikantné krídla',1280,19.90,'krídla 1000 g, BBQ dresing, 8 krutónov',[1,3,10],0,'tray'],
+  ['vypraz','Vyprážané korýtko',2500,64.90,'pre cca 8 ľudí: bravčový a kurací rezeň, vyprážaný syr, steak hranolky, baby zemiaky, šalát',[1,3],0,'tray'],
+  ['denko','Mega Denko',11000,139.90,'pre 13–15 ľudí: kura, koleno, rebrá, krídla, grilovaný hermelín a kopa príloh',[1,3,7,10],0,'tray']]},
+ {id:'dalsie',name:'Ďalšie',count:'syr, šalát, prílohy',intro:'',items:[
+  ['syr','Vyprážaný syr',450,9.50,'vyprážaný syr, hranolky, domáca tatárska omáčka',[1,3,7,10],0,'cheese'],
+  ['caesar','Caesar šalát',500,9.90,'šalát, poctivý Caesar dresing, krutóny, kuracie prsia, vajce, slanina, parmezán, pizza posúch',[1,3,7,10],0,'salad'],
+  ['steakhr','Steak hranolky a krúžky',280,3.90,'s dresingom',[],0,'fries'],
+  ['batat','Batátové hranolky a krúžky',280,4.90,'s dresingom',[],0,'fries']]}
+];
+const ALL=[];M.forEach(c=>{c.list=c.items.map(a=>{const o={id:a[0],name:a[1],g:a[2],price:a[3],desc:a[4],alg:a[5],isNew:!!a[6],kind:a[7]||P,cat:c.id,phone:!!c.dark};ALL.push(o);return o})});
+const byId=Object.fromEntries(ALL.map(o=>[o.id,o]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const kg=g=>g>=1000?String(g/1000).replace('.',',')+' kg':g+' g';
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- ilustrácie (zástupné, kým nebudú fotky) ---- */
+function rnd(seed){let h=7;for(const c of seed)h=(h*31+c.charCodeAt(0))|0;return()=>{h=(h*1103515245+12345)|0;return((h>>>8)&0xffff)/0xffff}}
+const TOP=[[/šunk/,'ham'],[/salám/,'sal'],[/klobás/,'sau'],[/slanin/,'bac'],[/šampi/,'mush'],[/kukuric/,'corn'],[/ananás/,'pine'],[/kura/,'chick'],[/paprik|baranie/,'pep'],[/chilli|sriracha|jalap/,'chili'],[/vajce/,'egg'],[/cibuľ/,'onion'],[/brokol/,'broc'],[/paradaj/,'tom'],[/oliv/,'olive'],[/niva|hermel/,'blue'],[/bravč/,'pork']];
+const shadow='<ellipse cx="100" cy="108" rx="92" ry="88" fill="#000" opacity=".35" filter="blur(6px)"/>';
+function pizza(o){
+ const r=rnd(o.id),tops=TOP.filter(t=>t[0].test(o.desc)).map(t=>t[1]);let s='';
+ const pos=n=>{const a=[];for(let i=0;i<n;i++){const ang=r()*6.283,d=Math.sqrt(r())*60;a.push([100+Math.cos(ang)*d,100+Math.sin(ang)*d,r()*360])}return a};
+ if(o.id==='calzone')return `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="128" rx="84" ry="14" fill="#000" opacity=".35"/><path d="M18 122a82 82 0 0 1 164 0q-82 18-164 0z" fill="url(#crust)"/><path d="M28 118a72 72 0 0 1 144 0" fill="#e8b06a"/>${[...Array(9)].map((_,i)=>`<path d="M${30+i*16} 121q6-6 12 0" stroke="#a96a2c" stroke-width="3" fill="none"/>`).join('')}${pos(10).map(([x,y])=>`<circle cx="${x}" cy="${y-30}" r="${1.5+r()*2.5}" fill="#7a4518" opacity=".5"/>`).join('')}<path d="M60 70q40-24 80 0" stroke="#fff" stroke-opacity=".25" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+ s+=shadow+`<circle cx="100" cy="100" r="92" fill="url(#crust)"/>`;
+ for(let i=0;i<22;i++){const a=r()*6.283;s+=`<circle cx="${100+Math.cos(a)*86}" cy="${100+Math.sin(a)*86}" r="${1.5+r()*3}" fill="#6b3a16" opacity="${.35+r()*.4}"/>`}
+ s+=`<circle cx="100" cy="100" r="76" fill="${o.id==='bbq'?'#6e3416':'url(#sauce)'}"/>`;
+ pos(18).forEach(([x,y])=>s+=`<ellipse cx="${x}" cy="${y}" rx="${11+r()*8}" ry="${9+r()*7}" fill="url(#melt)" transform="rotate(${r()*180} ${x} ${y})"/>`);
+ tops.forEach(t=>pos(t==='corn'?16:7).forEach(([x,y,a])=>{
+  const T=`transform="rotate(${a} ${x} ${y})"`;
+  s+={ham:`<path d="M${x-9} ${y-6}h16q3 6 0 12h-16q-2-6 0-12z" fill="#eaa09a" ${T}/>`,
+   sal:`<circle cx="${x}" cy="${y}" r="9" fill="#9c2218"/><circle cx="${x}" cy="${y}" r="9" fill="none" stroke="#6e130c" stroke-width="1.5"/><circle cx="${x-3}" cy="${y-2}" r="1.5" fill="#f1c2b2"/><circle cx="${x+3}" cy="${y+3}" r="1.3" fill="#f1c2b2"/>`,
+   sau:`<circle cx="${x}" cy="${y}" r="6.5" fill="#874022"/><circle cx="${x-1.5}" cy="${y-1.5}" r="2" fill="#b0603a"/>`,
+   bac:`<path d="M${x-11} ${y}q5-5 11 0t11 0" stroke="#b44a36" stroke-width="6" fill="none" stroke-linecap="round" ${T}/><path d="M${x-11} ${y}q5-5 11 0t11 0" stroke="#f2c0a3" stroke-width="1.6" fill="none" ${T}/>`,
+   mush:`<path d="M${x-8} ${y+1}a8 7 0 0 1 16 0z" fill="#e9dcc4" ${T}/><path d="M${x-2.5} ${y+1}h5v6h-5z" fill="#cdb894" ${T}/>`,
+   corn:`<circle cx="${x}" cy="${y}" r="3" fill="#ffcc33"/>`,
+   pine:`<path d="M${x} ${y-8}l7 13h-14z" fill="#ffe07a" ${T}/>`,
+   chick:`<path d="M${x-7} ${y-4}q7-4 14 0v7q-7 3-14 0z" fill="#d49a60" ${T}/>`,
+   pep:`<path d="M${x-9} ${y}q9-9 18 0" stroke="#3b8a37" stroke-width="3.6" fill="none" stroke-linecap="round" ${T}/>`,
+   chili:`<path d="M${x-6} ${y}q6-5 12 0" stroke="#e21f17" stroke-width="3.4" fill="none" stroke-linecap="round" ${T}/>`,
+   egg:`<path d="M${x-10} ${y}q2-10 11-9 9 2 8 10-3 8-10 8-10-2-9-9z" fill="#fffaf0"/><circle cx="${x+1}" cy="${y}" r="4.5" fill="#ffad14"/>`,
+   onion:`<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#a5528c" stroke-width="2.2"/>`,
+   broc:`<circle cx="${x}" cy="${y}" r="6" fill="#2c7430"/><circle cx="${x+4}" cy="${y-3}" r="4" fill="#3b8e3e"/>`,
+   tom:`<circle cx="${x}" cy="${y}" r="8" fill="#e23e28"/><circle cx="${x}" cy="${y}" r="4.5" fill="#f5715a" opacity=".8"/>`,
+   olive:`<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#1a1714" stroke-width="3"/>`,
+   blue:`<circle cx="${x}" cy="${y}" r="6" fill="#eef1f2"/><circle cx="${x+1}" cy="${y}" r="1.5" fill="#5f8297"/>`,
+   pork:`<path d="M${x-9} ${y}q4-5 9 0t9 0" stroke="#8f5129" stroke-width="4" fill="none" stroke-linecap="round" ${T}/>`}[t]}));
+ if(o.id==='margherita'||o.id==='quattro')pos(6).forEach(([x,y,a])=>s+=`<path d="M${x-8} ${y}q8-8 16 0q-8 8-16 0z" fill="#2c7a35" transform="rotate(${a} ${x} ${y})"/>`);
+ if(o.id==='bbq')s+=`<path d="M38 82q30 20 60 0t62 10M44 122q30 20 60 0t52 4" stroke="#3a180a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ return `<svg viewBox="0 0 200 200"><g filter="url(#grain)">${s}</g><path d="M40 60a80 80 0 0 1 60-38" stroke="#fff" stroke-opacity=".22" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+}
+function art(o){
+ if(o.kind===P)return pizza(o);
+ const k=o.kind,plate=`${shadow}<circle cx="100" cy="100" r="90" fill="#f3efe9"/><circle cx="100" cy="100" r="68" fill="#ebe5dc"/>`;
+ let s='';
+ if(k==='pasta'){const bol=o.id==='bolognese',col=bol?'#c9622c':o.id==='tofe'?'#e6c98e':'#f1d692';s=plate+`<circle cx="100" cy="100" r="60" fill="${col}"/>`;const r=rnd(o.id);for(let i=0;i<26;i++){const x=58+r()*84,y=58+r()*84;s+=o.id==='tofe'?`<path d="M${x-6} ${y}a6 5 0 1 1 12 0z" fill="#efcf86" stroke="#d1a85a" stroke-width="1"/>`:`<path d="M${x-12} ${y}q12 ${-10+r()*20} 24 0" stroke="${bol?'#efc070':'#f3d27c'}" stroke-width="${o.id==='qfpasta'?6:3.5}" fill="none" stroke-linecap="round"/>`}
+  if(bol)for(let i=0;i<9;i++)s+=`<circle cx="${70+r()*60}" cy="${70+r()*60}" r="${4+r()*4}" fill="#7a2a12"/>`;
+  if(o.id==='tofe')s+=`<path d="M78 92h40q5 8 0 16H78q-5-8 0-16z" fill="#b8784a"/><path d="M84 96h28" stroke="#8a5530" stroke-width="2"/>`;
+  s+=`<circle cx="100" cy="100" r="60" fill="none"/>`+[...Array(14)].map(()=>`<circle cx="${70+r()*60}" cy="${70+r()*60}" r="1.4" fill="#fff8e0"/>`).join('');
+  if(bol)s+=`<path d="M100 74q10-8 18 2q-10 8-18-2z" fill="#2c7a35"/>`}
+ else if(k==='burger'){s=`<ellipse cx="100" cy="156" rx="78" ry="12" fill="#000" opacity=".35"/><path d="M34 98a66 52 0 0 1 132 0z" fill="#cf8436"/><path d="M40 92a60 44 0 0 1 120 0" fill="#e09a48"/>${[64,84,104,124,144,94,114].map((x,i)=>`<ellipse cx="${x}" cy="${62+(i%3)*9}" rx="3.5" ry="2" fill="#fff3d8" transform="rotate(${i*25} ${x} ${62+(i%3)*9})"/>`).join('')}<path d="M28 100q12 10 24 0t24 0 24 0 24 0 24 0 24 0v8H28z" fill="#5aa33a"/>${o.id==='cheese'?'<rect x="32" y="108" width="136" height="20" rx="10" fill="#f3ead6"/><rect x="32" y="108" width="136" height="20" rx="10" fill="none" stroke="#d9c79f" stroke-width="2"/>':'<rect x="32" y="108" width="136" height="20" rx="10" fill="#4f2614"/>'}<path d="M30 108l18 14 18-11 18 14 18-14 18 14 18-14 18 14 18-11v-6H30z" fill="#f4b124"/>${o.id==='tulchick'?'<ellipse cx="100" cy="132" rx="46" ry="7" fill="#fffaf0"/><ellipse cx="100" cy="132" rx="9" ry="5" fill="#ffad14"/>':''}${o.id==='cheese'?'<path d="M40 104h120" stroke="#b5243a" stroke-width="4" stroke-dasharray="10 8"/>':''}<path d="M36 138h128v6a14 14 0 0 1-14 14H50a14 14 0 0 1-14-14z" fill="#cf8436"/>`}
+ else if(k==='pan'){const r=rnd(o.id);s=`<rect x="150" y="93" width="50" height="14" rx="7" fill="#232120"/>${shadow}<circle cx="96" cy="100" r="80" fill="#2b2928"/><circle cx="96" cy="100" r="68" fill="#e7a83f"/>${[...Array(18)].map(()=>{const x=50+r()*90,y=55+r()*90;return `<rect x="${x}" y="${y}" width="26" height="7" rx="3" fill="#f0bb52" transform="rotate(${r()*180} ${x} ${y})"/>`}).join('')}<path d="M48 92q24-22 48 0t48 0M52 122q22-16 44 0t44 0" stroke="#ffd23a" stroke-width="7" fill="none" stroke-linecap="round"/>${[...Array(6)].map(()=>`<circle cx="${60+r()*72}" cy="${60+r()*80}" r="5" fill="#3d8a38"/>`).join('')}`}
+ else if(k==='tray'){s=`<rect x="14" y="52" width="172" height="112" rx="24" fill="#000" opacity=".35" filter="blur(5px)"/><rect x="12" y="42" width="176" height="114" rx="24" fill="#7e4b29"/><rect x="22" y="52" width="156" height="94" rx="17" fill="#9c6136"/><path d="M22 70h156M22 90h156M22 110h156M22 130h156" stroke="#86512c" stroke-width="1.5" opacity=".6"/><ellipse cx="78" cy="98" rx="40" ry="29" fill="#8a3f1c"/><ellipse cx="72" cy="91" rx="24" ry="13" fill="#b9602e"/><path d="M56 100q16 10 36 0" stroke="#5e2a10" stroke-width="2" fill="none"/>${[68,84,100].map((y,i)=>`<rect x="${118+i*2}" y="${y}" width="48" height="10" rx="5" fill="#f0b64a"/>`).join('')}<circle cx="140" cy="130" r="10" fill="none" stroke="#efd59c" stroke-width="5"/><path d="M40 132q6-8 12 0" stroke="#3d8a38" stroke-width="5" fill="none" stroke-linecap="round"/>`}
+ else if(k==='cheese'){s=plate+`<path d="M44 74h70q8 0 8 8v40q0 8-8 8H44q-8 0-8-8V82q0-8 8-8z" fill="#d48a2c"/><path d="M48 80h62" stroke="#eeb04a" stroke-width="8" stroke-linecap="round"/>${[...Array(7)].map((_,i)=>`<rect x="${124+i*7}" y="${78+(i%2)*6}" width="8" height="48" rx="3" fill="#f1c058"/>`).join('')}<circle cx="80" cy="148" r="16" fill="#f7f2e2"/><circle cx="76" cy="146" r="2" fill="#7da15a"/><circle cx="84" cy="151" r="2" fill="#7da15a"/>`}
+ else if(k==='salad'){const r=rnd(o.id);s=plate;for(let i=0;i<14;i++){const x=56+r()*88,y=56+r()*88;s+=`<path d="M${x-16} ${y}q16-16 32 0q-16 14-32 0z" fill="${['#6db443','#4f9a35','#8cc75a'][i%3]}" transform="rotate(${r()*180} ${x} ${y})"/>`}s+=`<path d="M82 94h26l-2 14H84z" fill="#e2b37a"/><path d="M114 82h22l-2 12h-18z" fill="#e2b37a"/><path d="M62 116q10-8 20 0q-10 8-20 0z" fill="#fffaf0"/><circle cx="72" cy="116" r="4" fill="#ffad14"/><path d="M118 112h18v12h-18z" fill="#c9553d"/>${[...Array(10)].map(()=>`<circle cx="${70+r()*60}" cy="${70+r()*60}" r="1.6" fill="#fff6dc"/>`).join('')}`}
+ else{const bat=o.id==='batat';s=`<ellipse cx="100" cy="168" rx="52" ry="9" fill="#000" opacity=".35"/>${[...Array(9)].map((_,i)=>`<rect x="${60+i*9}" y="${24+(i%3)*10}" width="8" height="70" rx="3" fill="${bat?'#ec9a3e':'#f2c652'}" transform="rotate(${(i-4)*3} ${64+i*9} 90)"/>`).join('')}<path d="M52 66h96l-12 102H64z" fill="#efe8de"/><path d="M52 66h96l-3 22H55z" fill="#151211"/><circle cx="148" cy="138" r="18" fill="none" stroke="#e8c98c" stroke-width="8"/>`}
+ return `<svg viewBox="0 0 200 200"><g filter="url(#grain)">${s}</g></svg>`;
+}
+
+
+const C=window.KRCMA,TEL=C.phone;
+document.querySelectorAll('#phone1,#phone2,#phone3,#cCall').forEach(a=>a.href='tel:'+C.tel);
+document.querySelector('#phone1 span').textContent=TEL;document.getElementById('phone3').textContent=TEL;document.getElementById('rnum').textContent=TEL;
+
+/* ---- otvorené ---- */
+const HRS=[[16,20.75],[16,21.75],[16,21.75],[16,21.75],[16,21.75],[16,22.75],[16,22.75]];
+const DAYS=['Nedeľa','Pondelok','Utorok','Streda','Štvrtok','Piatok','Sobota'];
+const fmt=x=>`${Math.floor(x)}:${String(Math.round((x%1)*60)).padStart(2,'0')}`;
+function status(){
+ const d=new Date(),h=d.getHours()+d.getMinutes()/60,[o,c]=HRS[d.getDay()];let txt,on=false;
+ if(h>=o&&h<c){on=true;const left=Math.round((c-h)*60);txt=left<=60?`Otvorené ešte ${left} min`:`Otvorené do ${fmt(c)}`}
+ else txt=h<o?`Otvárame dnes o ${fmt(o)}`:`Zatvorené, zajtra od ${fmt(HRS[(d.getDay()+1)%7][0])}`;
+ ['open1','open2'].forEach(id=>{const e=document.getElementById(id);e.classList.toggle('on',on);e.querySelector('span').textContent=txt});
+ document.getElementById('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<dt class="${i===d.getDay()?'today':''}">${DAYS[i]}</dt><dd class="num ${i===d.getDay()?'today':''}">${fmt(HRS[i][0])} – ${fmt(HRS[i][1])}</dd>`).join('');
+}
+status();setInterval(status,60000);
+
+/* ---- akcie (alebo novinky, keď nie sú) ---- */
+let SL=(C.akcie||[]).filter(a=>byId[a.jedlo]);
+if(!SL.length)SL=ALL.filter(o=>o.isNew).map(o=>({nadpis:o.name,text:o.desc,jedlo:o.id,stitok:'Novinka'}));
+const slides=document.getElementById('slides'),dots=document.getElementById('dots');
+slides.innerHTML=SL.map(s=>{const o=byId[s.jedlo];return `<button class="slide" data-id="${o.id}"><div class="art">${art(o)}</div><div class="txt"><p class="kicker">${esc(s.stitok||'')}</p><h2>${esc(s.nadpis)}</h2><p>${esc(s.text)}</p><span class="pr num">${eur(o.price)}</span></div></button>`}).join('');
+dots.style.setProperty('--dur',C.striedanie+'ms');
+dots.innerHTML=SL.map(()=>'<i></i>').join('');
+let idx=0,timer=null,paused=false;
+function mark(i){[...dots.children].forEach((d,k)=>{d.classList.remove('on');if(k===i){void d.offsetWidth;d.classList.add('on')}})}
+function goSlide(i){idx=(i+SL.length)%SL.length;slides.scrollTo({left:idx*slides.clientWidth,behavior:RM?'auto':'smooth'})}
+function auto(){clearInterval(timer);if(SL.length<2||RM)return;timer=setInterval(()=>{if(!paused&&document.visibilityState==='visible')goSlide(idx+1)},C.striedanie)}
+slides.addEventListener('scroll',()=>requestAnimationFrame(()=>{const i=Math.round(slides.scrollLeft/slides.clientWidth);if(i!==idx){idx=i;mark(i)}motion()}),{passive:true});
+slides.addEventListener('touchstart',()=>{paused=true;dots.classList.add('paused')},{passive:true});
+slides.addEventListener('touchend',()=>{setTimeout(()=>{paused=false;dots.classList.remove('paused');mark(idx);auto()},1500)},{passive:true});
+mark(0);auto();
+function motion(){if(RM)return;const W=slides.clientWidth,y=scrollY;[...slides.children].forEach(el=>{const off=(el.offsetLeft-slides.scrollLeft)/W;el.querySelector('.art').style.transform=`translateX(${off*-110}px) rotate(${y*.2+off*-40}deg)`})}
+motion();
+
+/* ---- lepiaca lišta ---- */
+const top=document.getElementById('top');
+new IntersectionObserver(([e])=>top.classList.toggle('on',!e.isIntersecting),{rootMargin:'-55% 0px 0px 0px'}).observe(document.querySelector('.intro'));
+
+/* ---- lístok ---- */
+const tabs=document.getElementById('tabs'),menu=document.getElementById('menu');
+tabs.innerHTML=M.map((c,i)=>`<button class="tab${i?'':' on'}" data-c="${c.id}">${esc(c.name)}</button>`).join('');
+const heroOf={pizza:'capri',cestoviny:'bolognese',burgre:'tulchick',korytka:'koleno',dalsie:'caesar'};
+const dish=o=>`<div class="dish"><div class="t" data-id="${o.id}" role="button" tabindex="0">${o.isNew?'<span class="new">Novinka</span>':''}<h4>${esc(o.name)}</h4><p>${esc(o.desc)}</p></div><div class="r"><b class="num">${eur(o.price)}</b><button class="add" data-add="${o.id}" aria-label="Pridať ${esc(o.name)} do výberu"></button></div></div>`;
+menu.innerHTML=M.map(c=>`<section id="${c.id}"><div class="cathead"><div class="art">${art(byId[heroOf[c.id]])}</div><div class="wrap"><h3>${esc(c.name)}</h3><div class="cnt">${esc(c.count)}</div>${c.intro?`<p>${esc(c.intro)}</p>`:''}</div></div><div class="list wrap">${c.dark?`<a class="callrow" href="tel:${C.tel}"><span><b class="num">${TEL}</b><small>Zavolaj a dohodni čas vyzdvihnutia alebo donášky</small></span><span class="pill">Zavolať</span></a>`:''}${c.list.map(dish).join('')}</div></section>`).join('');
+document.getElementById('legend').textContent='Alergény: '+Object.entries(ALG).map(([k,v])=>k+' '+v).join(', ')+'.';
+const secs=M.map(c=>document.getElementById(c.id));let lock=0;
+function setTab(id){[...tabs.children].forEach(t=>{const on=t.dataset.c===id;t.classList.toggle('on',on);if(on)tabs.scrollTo({left:t.offsetLeft-tabs.clientWidth/2+t.clientWidth/2,behavior:RM?'auto':'smooth'})})}
+function go(i){lock=Date.now();setTab(M[i].id);secs[i].scrollIntoView({behavior:RM?'auto':'smooth'})}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go(M.findIndex(c=>c.id===b.dataset.c))});
+addEventListener('scroll',()=>{requestAnimationFrame(motion);if(Date.now()-lock<800)return;let cur=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id});setTab(cur)},{passive:true});
+let sx=0,sy=0;menu.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+menu.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8){const cur=[...tabs.children].findIndex(t=>t.classList.contains('on'));const n=Math.max(0,Math.min(M.length-1,cur+(dx<0?1:-1)));if(n!==cur){go(n);buzz()}}},{passive:true});
+
+/* ---- výber ---- */
+let pick={};try{pick=JSON.parse(localStorage.getItem('krcma-pick')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('krcma-pick',JSON.stringify(pick))}catch(e){}};
+const plus='<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" fill="none"><path d="M12 5v14M5 12h14"/></svg>',ok='<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" fill="none"><path d="M5 12l5 5 9-10"/></svg>';
+function render(){
+ let n=0,t=0;for(const[id,q]of Object.entries(pick)){if(!byId[id])continue;n+=q;t+=q*byId[id].price}
+ document.getElementById('cnt').textContent=n;document.getElementById('sum').textContent=n?eur(t):'';
+ document.querySelectorAll('[data-add]').forEach(b=>{const q=pick[b.dataset.add];b.classList.toggle('in',!!q);b.innerHTML=q?(q>1?`<b>${q}×</b>`:ok):plus});
+ if(document.getElementById('cart').classList.contains('on'))cartRender();
+}
+function add(id){pick[id]=(pick[id]||0)+1;save();render();buzz();const pb=document.getElementById('pickBtn');pb.classList.remove('bump');void pb.offsetWidth;pb.classList.add('bump');toast(`${byId[id].name} je vo výbere`)}
+menu.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){add(a.dataset.add);return}const d=e.target.closest('.t');if(d)openDetail(d.dataset.id)});
+menu.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('t'))openDetail(e.target.dataset.id)});
+slides.addEventListener('click',e=>{const s=e.target.closest('.slide');if(s)openDetail(s.dataset.id)});
+
+/* ---- panely ---- */
+const scrim=document.getElementById('scrim');
+function open(id){closeAll();document.getElementById(id).classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden'}
+function closeAll(){document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));scrim.classList.remove('on');document.body.style.overflow='';document.getElementById('readout').classList.remove('on')}
+scrim.onclick=closeAll;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+function openDetail(id){
+ const o=byId[id];
+ document.getElementById('dbody').innerHTML=`${o.isNew?'<span class="lbl" style="color:var(--basil);font-weight:600">Novinka</span>':''}<h2>${esc(o.name)}</h2><div class="dline"><b class="num">${eur(o.price)}</b><span class="num">${kg(o.g)}</span>${o.kind===P?'<span>Ø 33 cm</span>':''}</div><p class="d">${esc(o.desc)}</p>${o.phone?`<p class="note">Korýtka objednáš len telefonicky na <a class="num" href="tel:${C.tel}" style="text-decoration:underline">${TEL}</a>.</p>`:''}${o.alg.length?`<div class="lbl">Alergény</div><div class="chips">${o.alg.map(a=>`<span>${a} ${ALG[a]}</span>`).join('')}</div>`:''}`;
+ const b=document.getElementById('dadd');b.innerHTML=`<span>Pridať do výberu</span><span class="num">${eur(o.price)}</span>`;b.onclick=()=>{add(id);closeAll()};
+ open('detail');
+}
+const lines=()=>Object.entries(pick).filter(([id])=>byId[id]).map(([id,q])=>`${q}× ${byId[id].name}`);
+function cartRender(){
+ const ids=Object.keys(pick).filter(id=>byId[id]),cl=document.getElementById('clist');
+ if(!ids.length){cl.innerHTML='<p class="empty">Výber je prázdny. Ťukni na + pri jedle, ktoré ťa láka.</p>';document.getElementById('ctotal').innerHTML='';document.getElementById('cbtns').hidden=true;return}
+ document.getElementById('cbtns').hidden=false;
+ cl.innerHTML=ids.map(id=>`<div class="li"><span class="nm">${esc(byId[id].name)}</span><span class="qty"><button data-q="${id}" data-d="-1" aria-label="Menej">−</button><b class="num">${pick[id]}</b><button data-q="${id}" data-d="1" aria-label="Viac">+</button></span><span class="num" style="width:72px;text-align:right;font-weight:600">${eur(byId[id].price*pick[id])}</span></div>`).join('');
+ const t=ids.reduce((s,id)=>s+byId[id].price*pick[id],0);
+ document.getElementById('ctotal').innerHTML=`<span class="lbl" style="font-size:15px">Spolu približne</span><b class="num">${eur(t)}</b>`;
+ document.getElementById('cWa').href='https://wa.me/'+C.tel.replace('+','')+'?text='+encodeURIComponent('Dobrý deň, chcem objednať:\n'+lines().join('\n')+`\nSpolu približne ${eur(t)}`);
+ document.getElementById('readlist').innerHTML=lines().map(esc).join('<br>');
+}
+document.getElementById('clist').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const id=b.dataset.q;pick[id]=(pick[id]||0)+ +b.dataset.d;if(pick[id]<=0)delete pick[id];save();render();buzz()});
+document.getElementById('pickBtn').onclick=()=>{cartRender();open('cart')};
+document.getElementById('cCall').addEventListener('click',()=>document.getElementById('readout').classList.add('on'));
+document.getElementById('cShare').onclick=async()=>{const txt='Toto beriem zo Starej krčmy. Čo si dáš ty?\n'+lines().join('\n');try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){}try{await navigator.clipboard.writeText(txt);toast('Výber je skopírovaný')}catch(e){toast('Zdieľanie tu nefunguje')}};
+
+/* ---- písmo na vyskúšanie ---- */
+const fbox=document.getElementById('fonts'),cur=C.fonts.display.family;
+const extra=C.tryDisplay.filter(f=>f!==cur);
+if(extra.length){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+extra.map(f=>'family='+f.replace(/ /g,'+')+':wght@500').join('&')+'&display=swap';document.head.appendChild(l)}
+fbox.innerHTML=[...new Set([cur,...C.tryDisplay])].map(f=>`<button data-f="${esc(f)}" class="${f===cur?'on':''}" style="font-family:'${esc(f)}',serif">${esc(f)}</button>`).join('');
+fbox.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;document.documentElement.style.setProperty('--f-display',`"${f}",Georgia,serif`);[...fbox.children].forEach(x=>x.classList.toggle('on',x===b));try{localStorage.setItem('krcma-font',f)}catch(e){}toast('Písmo: '+f)});
+
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+
+/* ---- pridať na plochu ---- */
+const ua=navigator.userAgent,isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),inApp=/FBAN|FBAV|Instagram|Messenger/i.test(ua);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let dismissed=false;try{dismissed=localStorage.getItem('krcma-inst')==='x'}catch(e){}
+const inst=document.getElementById('inst'),showInst=(t,d,b)=>{document.getElementById('instT').textContent=t;document.getElementById('instD').innerHTML=d;document.getElementById('instB').innerHTML=b||'';inst.classList.add('on')};
+document.getElementById('instX').onclick=()=>{inst.classList.remove('on');try{localStorage.setItem('krcma-inst','x')}catch(e){}};
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(dismissed||standalone)return;showInst('Krčma na ploche','Menu otvoríš jedným ťuknutím, bez hľadania na Facebooku.','<button class="pill" id="instGo">Pridať na plochu</button>');document.getElementById('instGo').onclick=async()=>{deferred.prompt();await deferred.userChoice;inst.classList.remove('on')}});
+if(!standalone&&!dismissed){
+ if(inApp)setTimeout(()=>showInst('Otvor v prehliadači','Ťukni na ⋯ vpravo hore a vyber Otvoriť v prehliadači. Potom si krčmu pridáš na plochu.'),2500);
+ else if(isIOS)setTimeout(()=>showInst('Krčma na ploche','Ťukni na <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-2px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> Zdieľať a vyber Pridať na plochu.'),4000);
+}
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+render();
+}
+</script>
+</body>
+</html>
