@@ -195,6 +195,25 @@ nav.tabs::-webkit-scrollbar{display:none}
 .inst b{display:block;font:500 20px/1.1 var(--f-display);margin-bottom:4px}
 .inst .xx{position:absolute;top:8px;right:8px;width:40px;height:40px;color:var(--chalk);font-size:20px}
 .inst .pill{margin-top:12px;background:var(--chalk);color:var(--stage)}
+/* ---------- návod: pridať na plochu (iPhone) ---------- */
+.a2l{display:none;margin-top:12px;font-size:14px;font-weight:600;color:var(--mute);text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.a2l.on{display:inline-block}
+.tip{position:fixed;left:12px;right:12px;z-index:70;max-width:440px;margin:0 auto;background:var(--bg);color:var(--ink);border-radius:24px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s;transform:translateY(-12px)}
+.tip.top{top:calc(14px + var(--safet))}.tip.bottom{bottom:calc(84px + var(--safeb));transform:translateY(12px)}
+.tip.on{opacity:1;pointer-events:auto;transform:none}
+.tip h2{font:500 30px/1.05 var(--f-display);margin:0 48px 6px 0}
+.tip .lbl{margin:0 0 16px}
+.steps{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;font-size:15.5px;line-height:1.35}
+.steps .ic{width:44px;height:44px;border-radius:12px;background:var(--stone);display:grid;place-items:center;color:#0a7aff}
+.steps .ic.add{color:var(--ink)}
+.steps b{font-weight:700}
+.pointer{position:fixed;z-index:75;width:56px;height:56px;display:none;pointer-events:none;color:#fff}
+.pointer.on{display:block}
+.pointer svg{width:100%;height:100%;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.pointer.down{bottom:calc(2px + var(--safeb))}.pointer.up{top:calc(2px + var(--safet))}
+.pointer.down svg{animation:pd 1s ease-in-out infinite}.pointer.up svg{animation:pu 1s ease-in-out infinite}
+@keyframes pd{50%{transform:translateY(10px)}}@keyframes pu{50%{transform:translateY(-10px)}}
 .toast{position:fixed;left:50%;top:calc(14px + var(--safet));transform:translate(-50%,-180%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;z-index:80;transition:transform .3s;font-size:14px;white-space:nowrap}
 .toast.on{transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.art{transform:none!important}}
@@ -215,6 +234,7 @@ nav.tabs::-webkit-scrollbar{display:none}
   <div class="place">Tulčík 190 · pizza, cestoviny, burgre</div>
   <div class="open" id="open1"><i></i><span></span></div>
   <a class="phone num" id="phone1" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span></span></a>
+  <button class="a2l" id="a2l">Pridať krčmu na plochu</button>
  </div>
  <div class="akcia">
   <div class="slides" id="slides"></div>
@@ -248,6 +268,8 @@ nav.tabs::-webkit-scrollbar{display:none}
  <button class="btn solid" id="pickBtn"><span>Môj výber</span><span class="c"><span class="num" id="sum"></span><span class="n" id="cnt">0</span></span></button>
 </div></div>
 
+<div class="tip" id="tip" role="dialog" aria-label="Ako pridať na plochu"><button class="x" id="tipX" aria-label="Zavrieť">×</button><h2 id="tipT"></h2><p class="lbl" id="tipL"></p><ol class="steps" id="steps"></ol><button class="btn solid" id="tipOk">Rozumiem</button></div>
+<div class="pointer" id="pointer"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#0a7aff"/><path d="M28 14v26M17 30l11 11 11-11" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <div class="inst" id="inst"><button class="xx" id="instX" aria-label="Zavrieť">×</button><b id="instT"></b><span id="instD"></span><div id="instB"></div></div>
 <div class="toast" id="toast"></div>
 <div class="scrim" id="scrim"></div>
@@ -488,9 +510,38 @@ document.getElementById('instX').onclick=()=>{inst.classList.remove('on');try{lo
 let deferred=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(dismissed||standalone)return;showInst('Krčma na ploche','Menu otvoríš jedným ťuknutím, bez hľadania na Facebooku.','<button class="pill" id="instGo">Pridať na plochu</button>');document.getElementById('instGo').onclick=async()=>{deferred.prompt();await deferred.userChoice;inst.classList.remove('on')}});
 if(!standalone&&!dismissed){
- if(inApp)setTimeout(()=>showInst('Otvor v prehliadači','Ťukni na ⋯ vpravo hore a vyber Otvoriť v prehliadači. Potom si krčmu pridáš na plochu.'),2500);
- else if(isIOS)setTimeout(()=>showInst('Krčma na ploche','Ťukni na <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-2px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> Zdieľať (v novom iOS najprv ⋯ vpravo dole) a nižšie v zozname vyber Pridať na plochu. Funguje to len v Safari, nie v okne otvorenom z inej aplikácie.'),4000);
+ if(inApp||isIOS)setTimeout(()=>{let seen=false;try{seen=localStorage.getItem('krcma-tip')==='1'}catch(e){}if(!seen)openTip()},3500);
 }
+/* ---- návod pre iPhone ---- */
+const IC={
+ dots:'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+ share:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg>',
+ add:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+ ok:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ safari:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="currentColor"/></svg>'};
+function tipPlan(){
+ const chrome=/CriOS/.test(ua),fx=/FxiOS/.test(ua),sv=+((ua.match(/Version\/(\d+)/)||[])[1]||0);
+ if(inApp)return{t:'Otvor v Safari',l:'V tomto okne sa krčma na plochu pridať nedá.',pos:'up right',steps:[[IC.dots,'Ťukni na <b>⋯</b> alebo ikonu kompasu vpravo hore'],[IC.safari,'Vyber <b>Otvoriť v Safari</b>'],[IC.add,'Tam ti ukážeme, ako krčmu pridať na plochu']]};
+ if(chrome||fx)return{t:'Krčma na ploche',l:'Menu otvoríš jedným ťuknutím. Stačí to spraviť raz.',pos:'up right',steps:[[IC.share,'Ťukni na <b>Zdieľať</b> vpravo hore pri adrese'],[IC.add,'Posuň nižšie a ťukni na <b>Pridať na plochu</b>'],[IC.ok,'Potvrď <b>Pridať</b> vpravo hore']]};
+ if(sv>=26)return{t:'Krčma na ploche',l:'Menu otvoríš jedným ťuknutím. Stačí to spraviť raz.',pos:'down right',steps:[[IC.dots,'Ťukni na <b>⋯</b> vpravo dole'],[IC.share,'Vyber <b>Zdieľať</b>'],[IC.add,'Posuň nižšie a ťukni na <b>Pridať na plochu</b>, potom <b>Pridať</b>']]};
+ return{t:'Krčma na ploche',l:'Menu otvoríš jedným ťuknutím. Stačí to spraviť raz.',pos:'down center',steps:[[IC.share,'Ťukni na <b>Zdieľať</b> v dolnej lište'],[IC.add,'Posuň nižšie a ťukni na <b>Pridať na plochu</b>'],[IC.ok,'Potvrď <b>Pridať</b> vpravo hore']]};
+}
+const tip=document.getElementById('tip'),ptr=document.getElementById('pointer');
+function openTip(){
+ const p=tipPlan(),down=p.pos.startsWith('down');
+ document.getElementById('tipT').textContent=p.t;document.getElementById('tipL').textContent=p.l;
+ document.getElementById('steps').innerHTML=p.steps.map(([ic,tx],i)=>`<li><span class="ic${i===p.steps.length-1&&ic===IC.ok?' add':''}">${ic}</span><span>${tx}</span></li>`).join('');
+ tip.className='tip '+(down?'top':'bottom');
+ ptr.className='pointer on '+(down?'down':'up');ptr.style.left=ptr.style.right='';ptr.style.transform='';
+ if(p.pos.endsWith('right'))ptr.style.right=down?'14px':'10px';else{ptr.style.left='50%';ptr.style.marginLeft='-28px'}
+ ptr.querySelector('svg').style.rotate=down?'0deg':'180deg';
+ scrim.classList.add('on');requestAnimationFrame(()=>tip.classList.add('on'));
+ try{localStorage.setItem('krcma-tip','1')}catch(e){}
+}
+function closeTip(){tip.classList.remove('on');ptr.classList.remove('on');scrim.classList.remove('on')}
+document.getElementById('tipX').onclick=closeTip;document.getElementById('tipOk').onclick=closeTip;
+scrim.addEventListener('click',closeTip);
+if((isIOS||inApp)&&!standalone){const l=document.getElementById('a2l');l.classList.add('on');l.onclick=openTip}
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 render();
 }
