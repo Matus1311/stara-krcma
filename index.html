@@ -48,13 +48,13 @@ window.KRCMA={
    PICTURE: úvod na celú obrazovku: hore krčma a telefón, dole akcia na tmavej scéne
    COLOUR: biela, čierna ich loga, bazalková zelená len pre nové/otvorené
    TYPE: tri písma z KRCMA.fonts (logo, nadpisy, text) cez CSS premenné */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
  --bg:light-dark(#ffffff,#121010);--stone:light-dark(#f3f0eb,#1c1918);--ink:light-dark(#171413,#f4f0ea);
  --mute:light-dark(#77706a,#a59d95);--hair:light-dark(#e7e2db,#2c2826);
  --stage:#151211;--basil:light-dark(#2e6b3c,#6fbf7f);--chalk:#f4f0ea;--chalk2:#b4aba2;
  --safeb:env(safe-area-inset-bottom,0px);--safet:env(safe-area-inset-top,0px);
  --barh:76px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:light}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:120px;overflow-x:clip}
@@ -509,7 +509,7 @@ const inst=document.getElementById('inst'),showInst=(t,d,b)=>{document.getElemen
 document.getElementById('instX').onclick=()=>{inst.classList.remove('on');try{localStorage.setItem('krcma-inst','x')}catch(e){}};
 let deferred=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(dismissed||standalone)return;showInst('Krčma na ploche','Menu otvoríš jedným ťuknutím, bez hľadania na Facebooku.','<button class="pill" id="instGo">Pridať na plochu</button>');document.getElementById('instGo').onclick=async()=>{deferred.prompt();await deferred.userChoice;inst.classList.remove('on')}});
-if(!standalone&&!dismissed){
+if(!standalone){
  if(inApp||isIOS)setTimeout(()=>{let seen=false;try{seen=localStorage.getItem('krcma-tip')==='1'}catch(e){}if(!seen)openTip()},3500);
 }
 /* ---- návod pre iPhone ---- */
