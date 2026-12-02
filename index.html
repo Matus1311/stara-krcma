@@ -489,7 +489,7 @@ let deferred=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(dismissed||standalone)return;showInst('Krčma na ploche','Menu otvoríš jedným ťuknutím, bez hľadania na Facebooku.','<button class="pill" id="instGo">Pridať na plochu</button>');document.getElementById('instGo').onclick=async()=>{deferred.prompt();await deferred.userChoice;inst.classList.remove('on')}});
 if(!standalone&&!dismissed){
  if(inApp)setTimeout(()=>showInst('Otvor v prehliadači','Ťukni na ⋯ vpravo hore a vyber Otvoriť v prehliadači. Potom si krčmu pridáš na plochu.'),2500);
- else if(isIOS)setTimeout(()=>showInst('Krčma na ploche','Ťukni na <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-2px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> Zdieľať a vyber Pridať na plochu.'),4000);
+ else if(isIOS)setTimeout(()=>showInst('Krčma na ploche','Ťukni na <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-2px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> Zdieľať (v novom iOS najprv ⋯ vpravo dole) a nižšie v zozname vyber Pridať na plochu. Funguje to len v Safari, nie v okne otvorenom z inej aplikácie.'),4000);
 }
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 render();
